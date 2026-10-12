@@ -1,6 +1,6 @@
 // Site-wide settings. Change the name, tagline and links here.
 export const site = {
-  name: "Will's Music Blog",
+  name: "Play The Songs",
   tagline: "Reviews, news and opinions from a music nerd.",
   description:
     "Album reviews, track reviews, news and opinion. Placeholder description — replace me.",

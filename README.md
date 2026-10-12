@@ -1,4 +1,4 @@
-# Will's Music Blog
+# Play The Songs
 
 A music review blog built with Next.js. Every post is a Markdown file in [`content/posts`](content/posts). Every page is built ahead of time, so hosting on Vercel's free Hobby plan costs nothing.
 
