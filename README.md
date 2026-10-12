@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Will's Music Blog
 
-## Getting Started
+A music review blog built with Next.js. Every post is a Markdown file in [`content/posts`](content/posts). Every page is built ahead of time, so hosting on Vercel's free Hobby plan costs nothing.
 
-First, run the development server:
+## Adding a post
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+1. Create a new file in `content/posts`. The file name becomes the URL, so `my-new-review.md` is published at `/posts/my-new-review`.
+2. Start the file with a frontmatter block between `---` lines, then write the post in Markdown below it.
+3. Commit the file to `main`. Vercel rebuilds and publishes the site in about a minute.
+
+You can do all of this in the GitHub website ("Add file → Create new file"), with no local setup.
+
+```markdown
+---
+title: Artist - Album Name
+date: 2026-10-09                # sets the post order, newest first
+author: Will
+category: album-reviews         # album-reviews | track-reviews | news | interviews | opinion | lists
+genres: [Rock]                  # any names you like; each one gets its own page
+excerpt: One or two sentences shown on the homepage and in search results.
+featured: true                  # optional: shows in the homepage hero and the sidebar
+cover: /images/my-cover.jpg     # optional: file in public/images (otherwise placeholder art is generated)
+youtube: VIDEO_ID               # optional: the part after "v=" in a YouTube URL
+review:                         # optional: only for reviews
+  artist: Artist
+  album: Album Name             # or `track: Song Name` for a track review
+  label: Record Label
+  released: 2026-10-03
+  score: 8                      # out of 10
+  favTracks: [Song One, Song Two]
+  leastFavTrack: Song Three
+---
+
+The review starts here. Use **bold**, _italics_, [links](https://example.com),
+
+## Subheadings
+
+> and pull quotes.
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+If a post is missing a required field (`title`, `date`, `category`, `excerpt`) or uses an unknown category, the build fails with a message naming the file. The live site stays on the previous version until the post is fixed.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Changing the site name, nav and links
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Edit [`lib/site.ts`](lib/site.ts).
 
-## Learn More
+## Running locally
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm install
+npm run dev
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Then open http://localhost:3000.
