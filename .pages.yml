@@ -1,0 +1,120 @@
+# Pages CMS config (https://pagescms.org): the editor Will uses to manage posts.
+# Field names must match the frontmatter that lib/posts.ts reads.
+media:
+  input: public/images
+  output: /images
+
+settings:
+  commit:
+    identity: user
+
+content:
+  - name: posts
+    label: Posts
+    type: collection
+    path: content/posts
+    format: yaml-frontmatter
+    filename: "{primary}.md"
+    view:
+      fields: [title, category, date]
+      primary: title
+      sort: date
+      order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+        description: 'For reviews use "Artist - Album", or Artist - "Track" for a track review.'
+      - name: date
+        label: Date
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: author
+        label: Author
+        type: string
+        default: Will
+      - name: category
+        label: Category
+        type: select
+        required: true
+        options:
+          values:
+            - name: album-reviews
+              label: Album Reviews
+            - name: track-reviews
+              label: Track Reviews
+            - name: news
+              label: News
+            - name: interviews
+              label: Interviews
+            - name: opinion
+              label: Opinion
+            - name: lists
+              label: Lists
+      - name: genres
+        label: Genres
+        type: string
+        list: true
+        description: Each genre gets its own page, e.g. Rock, Hip Hop, Folk & Country.
+      - name: excerpt
+        label: Summary
+        type: text
+        required: true
+        description: One or two sentences shown on the homepage and in search results.
+      - name: cover
+        label: Cover image
+        type: image
+        description: Square works best for album art. Keep images around 1,500px wide.
+      - name: youtube
+        label: YouTube video ID
+        type: string
+        description: The part after "v=" in a YouTube link. Leave empty for no video.
+      - name: featured
+        label: Featured
+        type: boolean
+        description: Shows the post in the sidebar's Featured box.
+      - name: draft
+        label: Draft
+        type: boolean
+        description: Drafts are saved but not shown on the site.
+      - name: review
+        label: Review details
+        type: object
+        description: Only for album and track reviews. Leave empty for other posts.
+        fields:
+          - name: artist
+            label: Artist
+            type: string
+          - name: album
+            label: Album
+            type: string
+          - name: track
+            label: Track (track reviews only)
+            type: string
+          - name: label
+            label: Record label
+            type: string
+          - name: released
+            label: Release date
+            type: date
+            default: ""
+            options:
+              format: yyyy-MM-dd
+          - name: score
+            label: Score (out of 10)
+            type: number
+          - name: favTracks
+            label: Favourite tracks
+            type: string
+            list: true
+          - name: leastFavTrack
+            label: Least favourite track
+            type: string
+      - name: body
+        label: Post
+        type: rich-text
+        options:
+          format: markdown

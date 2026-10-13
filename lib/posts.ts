@@ -45,6 +45,7 @@ export function getAllPosts(): Post[] {
     .readdirSync(POSTS_DIR)
     .filter((file) => file.endsWith(".md"))
     .map((file) => readPost(file))
+    .filter((post) => post !== undefined)
     .sort((a, b) => b.date.localeCompare(a.date));
   return cache;
 }
@@ -88,12 +89,15 @@ export function slugify(value: string): string {
     .replace(/^-|-$/g, "");
 }
 
-function readPost(file: string): Post {
+// Returns undefined for drafts, which are skipped (and not validated, since they
+// may be half-written).
+function readPost(file: string): Post | undefined {
   const source = fs.readFileSync(path.join(POSTS_DIR, file), "utf8");
   const match = source.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
   if (!match) fail(file, "missing the --- frontmatter block at the top");
 
   const data = parseYaml(match[1]) ?? {};
+  if (data.draft === true) return undefined;
   for (const field of ["title", "date", "category", "excerpt"]) {
     if (!data[field]) fail(file, `missing required field "${field}"`);
   }
@@ -103,23 +107,40 @@ function readPost(file: string): Post {
       `unknown category "${data.category}" (use one of: ${categories.map((c) => c.slug).join(", ")})`,
     );
   }
-  if (data.review && !data.review.artist) {
-    fail(file, `review is missing "artist"`);
-  }
-
+  // The CMS saves optional fields as empty strings or null, so treat those as unset.
   return {
     slug: file.replace(/\.md$/, ""),
     title: data.title,
     date: String(data.date),
-    author: data.author ?? "Staff",
+    author: data.author || "Staff",
     category: data.category,
-    genres: data.genres ?? [],
+    genres: (data.genres ?? []).filter(Boolean),
     excerpt: data.excerpt,
-    cover: data.cover,
-    youtube: data.youtube,
+    cover: data.cover || undefined,
+    youtube: data.youtube || undefined,
     featured: data.featured === true,
-    review: data.review,
+    review: readReview(file, data.review),
     html: marked.parse(match[2], { async: false }),
+  };
+}
+
+function readReview(file: string, raw: Record<string, unknown> | null | undefined): Review | undefined {
+  const isSet = (value: unknown) =>
+    Array.isArray(value) ? value.length > 0 : value !== null && value !== undefined && value !== "";
+  if (!raw || !Object.values(raw).some(isSet)) return undefined;
+  if (!raw.artist) fail(file, `review is missing "artist"`);
+
+  const text = (value: unknown) => (isSet(value) ? String(value) : undefined);
+  const favTracks = Array.isArray(raw.favTracks) ? raw.favTracks.filter(Boolean).map(String) : [];
+  return {
+    artist: String(raw.artist),
+    album: text(raw.album),
+    track: text(raw.track),
+    label: text(raw.label),
+    released: text(raw.released),
+    score: isSet(raw.score) ? Number(raw.score) : undefined,
+    favTracks: favTracks.length > 0 ? favTracks : undefined,
+    leastFavTrack: text(raw.leastFavTrack),
   };
 }
 
