@@ -31,7 +31,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${poppins.variable} ${ultra.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-page font-sans text-ink">
+      {/* Browser extensions such as Grammarly add attributes to <body> before React loads. */}
+      <body
+        className="flex min-h-full flex-col bg-page font-sans text-ink"
+        suppressHydrationWarning
+      >
         <Header />
         <main className="flex flex-1 flex-col">{children}</main>
         <Footer />
