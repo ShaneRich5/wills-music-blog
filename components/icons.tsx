@@ -19,14 +19,6 @@ export function CalendarIcon({ className = "size-3.5" }: IconProps) {
   );
 }
 
-export function ArrowIcon({ className = "size-3" }: IconProps) {
-  return (
-    <svg {...base} strokeWidth={3} className={className}>
-      <path d="M5 12h14M13 6l6 6-6 6" />
-    </svg>
-  );
-}
-
 export function MailIcon({ className = "size-4" }: IconProps) {
   return (
     <svg {...base} className={className}>

@@ -1,11 +1,6 @@
 ---
 title: "Loved list: the best albums of 2026 so far"
 date: 2026-09-20
-author: Will
-category: lists
-genres: [Rock, Hip Hop, Electronic, Folk & Country]
-excerpt: Placeholder list excerpt. A roundup of favourite albums from the year so far.
-featured: true
 ---
 
 Placeholder introduction to the list.

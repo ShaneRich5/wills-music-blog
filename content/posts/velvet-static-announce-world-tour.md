@@ -1,10 +1,6 @@
 ---
 title: Velvet Static announce world tour
 date: 2026-10-07
-author: Will
-category: news
-genres: [Rock]
-excerpt: Placeholder news excerpt. One sentence covering the who, what and when.
 ---
 
 Placeholder news story. Lead with the facts: who announced what, and when it happens.
