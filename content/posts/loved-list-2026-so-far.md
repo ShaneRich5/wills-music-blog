@@ -1,6 +1,7 @@
 ---
 title: "Loved list: the best albums of 2026 so far"
 date: 2026-09-20
+draft: false
 ---
 
 Placeholder introduction to the list.

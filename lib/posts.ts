@@ -25,6 +25,7 @@ export function getAllPosts(): Post[] {
     .readdirSync(POSTS_DIR)
     .filter((file) => file.endsWith(".md"))
     .map((file) => readPost(file))
+    .filter((post) => post !== undefined)
     .sort((a, b) => b.date.localeCompare(a.date));
   return cache;
 }
@@ -33,12 +34,15 @@ export function getPost(slug: string): Post | undefined {
   return getAllPosts().find((post) => post.slug === slug);
 }
 
-function readPost(file: string): Post {
+// Returns undefined for drafts (`draft: true`), which are left off the site entirely.
+function readPost(file: string): Post | undefined {
   const source = fs.readFileSync(path.join(POSTS_DIR, file), "utf8");
   const match = source.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
   if (!match) fail(file, "missing the --- frontmatter block at the top");
 
   const data = parseYaml(match[1]) ?? {};
+  // Checked before validation so an unfinished draft can never break the build.
+  if (data.draft === true) return undefined;
   for (const field of ["title", "date"]) {
     if (!data[field]) fail(file, `missing required field "${field}"`);
   }

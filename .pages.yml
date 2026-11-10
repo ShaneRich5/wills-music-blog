@@ -16,7 +16,7 @@ content:
     format: yaml-frontmatter
     filename: "{primary}.md"
     view:
-      fields: [title, date]
+      fields: [title, date, draft]
       primary: title
       sort: date
       order: desc
@@ -32,6 +32,11 @@ content:
         description: Sets the post order, newest first.
         options:
           format: yyyy-MM-dd
+      - name: draft
+        label: Draft
+        type: boolean
+        default: true
+        description: Drafts stay off the site. Switch this off and save to publish.
       - name: body
         label: Post
         type: rich-text

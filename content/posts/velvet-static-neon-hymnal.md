@@ -1,6 +1,7 @@
 ---
 title: Velvet Static - Neon Hymnal
 date: 2026-10-09
+draft: false
 ---
 
 This is placeholder text for an album review. Open with the hook: what this record is, where it sits in the artist's catalog, and your first impression.

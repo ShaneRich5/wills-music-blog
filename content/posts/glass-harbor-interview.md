@@ -1,6 +1,7 @@
 ---
 title: "In conversation with Glass Harbor"
 date: 2026-09-28
+draft: false
 ---
 
 Placeholder introduction to the interview.

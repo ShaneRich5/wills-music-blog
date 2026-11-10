@@ -1,6 +1,7 @@
 ---
 title: Velvet Static announce world tour
 date: 2026-10-07
+draft: false
 ---
 
 Placeholder news story. Lead with the facts: who announced what, and when it happens.
