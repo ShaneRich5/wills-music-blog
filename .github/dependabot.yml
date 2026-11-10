@@ -1,0 +1,17 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    # Keep the PR count low: one PR for all minor/patch bumps each week.
+    # Major versions arrive as separate PRs so they can be reviewed on their own.
+    groups:
+      minor-and-patch:
+        update-types:
+          - minor
+          - patch
+    labels:
+      - maintenance
+    open-pull-requests-limit: 5
