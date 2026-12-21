@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Poppins, Ultra } from "next/font/google";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
-import { site } from "@/lib/site";
+import { site, siteUrl } from "@/lib/site";
 import "./globals.css";
 
 // Every page is built ahead of time, so the site costs nothing to serve per request.
@@ -21,6 +21,7 @@ const ultra = Ultra({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: { default: site.name, template: `%s | ${site.name}` },
   description: site.description,
 };
