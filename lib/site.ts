@@ -14,6 +14,15 @@ export const site = {
   contactEmail: "hello@example.com",
 };
 
+// The site's public address, used for absolute links in the sitemap, robots.txt
+// and social previews. Set NEXT_PUBLIC_SITE_URL in Vercel once the site has its
+// own domain; until then Vercel's production URL is used automatically.
+export const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "http://localhost:3000");
+
 export const nav = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
