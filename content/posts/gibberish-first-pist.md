@@ -1,6 +1,6 @@
 ---
 title: Gibberish First Pist
 date: 2026-12-30
-draft: true
+draft: false
 ---
 mic check
